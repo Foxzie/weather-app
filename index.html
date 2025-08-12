@@ -6,7 +6,7 @@
     <title>Weather App</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-      /* Untuk mematikan efek transisi saat class Tailwind diubah */
+      /* To disable the transition effect when a Tailwind class is changed */
       *,
       *::before,
       *::after {
@@ -37,9 +37,30 @@
         class="bg-white p-4 sm:p-8 max-w-lg md:max-w-2xl mx-auto rounded-b-xl shadow-2xl mt-0"
       >
         <div id="ai-box" class="bg-gray-100 p-4 rounded-xl shadow-inner mb-6">
-          <h3 class="text-lg font-bold text-gray-800">
-            ✨ AI Weather Assistant ✨
-          </h3>
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="text-lg font-bold text-gray-800">
+              ✨ AI Weather Assistant ✨
+            </h3>
+            <button
+              id="speak-btn"
+              class="text-gray-600 hover:text-gray-800 transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15.536 8.464a5 5 0 010 7.072m2.829-9.899a9 9 0 010 12.728M10 3v18l7-7-7-7z"
+                />
+              </svg>
+            </button>
+          </div>
           <p id="ai-message" class="text-gray-700 mt-2">
             Menganalisis data cuaca...
           </p>
@@ -49,14 +70,14 @@
           <input
             type="text"
             id="city-input"
-            placeholder="Cari kota..."
+            placeholder="Search for a city..."
             class="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800"
           />
           <button
             id="search-btn"
             class="bg-gray-800 text-white p-2 rounded-md font-semibold hover:bg-gray-700 transition-colors"
           >
-            Cari
+            Search
           </button>
         </div>
         <hr class="my-4 border-gray-800" />
