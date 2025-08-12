@@ -12,46 +12,41 @@ const clockElement = document.getElementById('clock');
 const cityInputElement = document.getElementById('city-input');
 const searchButton = document.getElementById('search-btn');
 const aiMessageElement = document.getElementById('ai-message');
-const speakButton = document.getElementById('speak-btn');
 
-let ukFemaleVoice = null; // Variabel untuk menyimpan suara perempuan UK
+// Dapatkan kedua tombol speak dengan ID uniknya
+const speakAiButton = document.getElementById('speak-ai-btn');
+const speakWeatherButton = document.getElementById('speak-weather-btn');
 
-// Fungsi untuk memilih suara yang diinginkan saat daftar suara dimuat
+let ukFemaleVoice = null;
+
 function setVoice() {
   const voices = window.speechSynthesis.getVoices();
-  // Cari suara perempuan UK
   ukFemaleVoice = voices.find(voice => voice.lang === 'en-GB' && voice.name.includes('Female'));
   
-  // Jika tidak ada suara perempuan UK, cari suara UK lain sebagai fallback
   if (!ukFemaleVoice) {
     ukFemaleVoice = voices.find(voice => voice.lang === 'en-GB');
   }
 
-  // Jika masih tidak ada, coba suara Inggris lainnya
   if (!ukFemaleVoice) {
     ukFemaleVoice = voices.find(voice => voice.lang.startsWith('en') && voice.name.includes('Female'));
   }
 }
 
-// Panggil setVoice saat daftar suara berubah/dimuat
 if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = setVoice;
-  setVoice(); // Panggil juga saat pertama kali
+  setVoice();
 }
 
-// Function to speak the text
 function speakText(text) {
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
     
     const utterance = new SpeechSynthesisUtterance(text);
     
-    // Gunakan suara yang telah kita pilih
     if (ukFemaleVoice) {
       utterance.voice = ukFemaleVoice;
     }
     
-    // Pitch dan rate sudah diatur
     utterance.pitch = 1.0;
     utterance.rate = 1.0;
     
@@ -61,7 +56,6 @@ function speakText(text) {
   }
 }
 
-// Function to generate an AI-like weather summary
 function generateAIResponse(data) {
   const location = data.name;
   const temperature = Math.round(data.main.temp);
@@ -98,7 +92,6 @@ function generateAIResponse(data) {
   aiMessageElement.textContent = message;
 }
 
-// Function to update the UI with weather data
 function updateWeatherUI(data) {
   const location = data.name + ', ' + data.sys.country;
   const temperature = Math.round(data.main.temp);
@@ -117,7 +110,6 @@ function updateWeatherUI(data) {
   generateAIResponse(data);
 }
 
-// Function to handle errors when fetching data
 function handleFetchError(error) {
   console.error('Failed to fetch weather data:', error);
   locationElement.textContent = 'Failed to load data';
@@ -130,7 +122,6 @@ function handleFetchError(error) {
   aiMessageElement.textContent = errorMessage;
 }
 
-// Function to fetch weather data by coordinates (lat, lon)
 async function fetchWeatherByCoords(lat, lon) {
   const apiUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric&lang=en`;
   try {
@@ -145,7 +136,6 @@ async function fetchWeatherByCoords(lat, lon) {
   }
 }
 
-// Function to fetch weather data by city name
 async function fetchWeatherByCity(city) {
   const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric&lang=en`;
   try {
@@ -160,7 +150,6 @@ async function fetchWeatherByCity(city) {
   }
 }
 
-// Function to get the user's location with better error handling
 function getWeatherByLocation() {
   if (navigator.geolocation) {
     locationElement.textContent = 'Detecting your location...';
@@ -191,13 +180,11 @@ function getWeatherByLocation() {
   }
 }
 
-// Helper function to capitalize the first letter
 function capitalizeFirstLetter(string) {
   if (!string) return '';
   return string.charAt(0).toUpperCase() + string.slice(1);
 }
 
-// Function to update the digital clock
 function updateClock() {
   const now = new Date();
   const hours = String(now.getHours()).padStart(2, '0');
@@ -207,7 +194,6 @@ function updateClock() {
   clockElement.textContent = timeString;
 }
 
-// Event listener untuk tombol pencarian
 searchButton.addEventListener('click', () => {
   const city = cityInputElement.value;
   if (city) {
@@ -215,15 +201,28 @@ searchButton.addEventListener('click', () => {
   }
 });
 
-// Event listener untuk tombol speak
-speakButton.addEventListener('click', () => {
+speakAiButton.addEventListener('click', () => {
   const messageToSpeak = aiMessageElement.textContent;
-  if (messageToSpeak && messageToSpeak !== 'Analyzing weather data...') {
+  if (messageToSpeak && messageToSpeak !== 'Menganalisis data cuaca...') {
     speakText(messageToSpeak);
   }
 });
 
-// Call functions to get location and clock when the page loads
+speakWeatherButton.addEventListener('click', () => {
+  const locationText = locationElement.textContent;
+  const temperatureText = temperatureElement.textContent;
+  const conditionText = conditionElement.textContent;
+  const humidityText = humidityElement.textContent;
+  const windSpeedText = windSpeedElement.textContent;
+  
+  if (locationText !== 'Loading...' && locationText !== 'Failed to load data') {
+    const weatherMessage = `The current weather for ${locationText} is ${conditionText}, with a temperature of ${temperatureText}. The humidity is ${humidityText}, and the wind speed is ${windSpeedText}.`;
+    speakText(weatherMessage);
+  } else {
+    speakText('Weather data is not available yet.');
+  }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   getWeatherByLocation();
   setInterval(updateClock, 1000);

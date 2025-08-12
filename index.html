@@ -42,7 +42,7 @@
               ✨ AI Weather Assistant ✨
             </h3>
             <button
-              id="speak-btn"
+              id="speak-ai-btn"
               class="text-gray-600 hover:text-gray-800 transition-colors"
             >
               <svg
@@ -81,11 +81,32 @@
           </button>
         </div>
         <hr class="my-4 border-gray-800" />
-        <h2
-          class="text-xl sm:text-2xl font-bold text-gray-800 text-center mb-4 sm:mb-6"
-        >
-          Current Weather
-        </h2>
+
+        <div class="flex justify-between items-center mb-4 sm:mb-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-gray-800">
+            Current Weather
+          </h2>
+          <button
+            id="speak-weather-btn"
+            class="text-gray-600 hover:text-gray-800 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15.536 8.464a5 5 0 010 7.072m2.829-9.899a9 9 0 010 12.728M10 3v18l7-7-7-7z"
+              />
+            </svg>
+          </button>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 sm:mb-6">
           <p class="text-gray-600 font-medium text-sm sm:text-base">
             Location:
@@ -187,6 +208,7 @@
         Loading...
       </div>
     </div>
+
+    <script src="script.js"></script>
   </body>
-  <script src="script.js"></script>
 </html>
